@@ -1,0 +1,5 @@
+Change delimter to a dashboard token or change manually. replace the mac in the first mac eval replace to the field you want to convert
+
+| eval delimiter="."
+| eval mac = replace(mac, ":|-|\.", "")
+| eval mac = case(delimiter IN (":", "-"), (substr(mac, 1, 2) . delimiter . substr(mac, 3, 2) . delimiter . substr(mac, 5, 2) . delimiter . substr(mac, 7, 2) . delimiter . substr(mac, 9, 2) . delimiter . substr(mac, 11, 2)), delimiter=".", (substr(mac, 1, 4) . delimiter . substr(mac, 5, 4) . delimiter . substr(mac, 9, 4)))
